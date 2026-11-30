@@ -818,7 +818,6 @@ a:hover {
     scroll-behavior: auto;
   }
 
-  /* Autoplay is skipped in JS; the Play control stays available. */
 }
 
 

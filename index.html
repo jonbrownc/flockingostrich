@@ -389,7 +389,9 @@
 
   <script>
     (function () {
-      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+      // Clips are short muted loops: autoplay for everyone, including
+      // Reduce Motion users (Jon's call, 2026-11-30). Play/Pause stays available.
+      var reduce = { matches: false };
 
       document.querySelectorAll("[data-media]").forEach(function (wrap) {
         var video = wrap.querySelector("video");
