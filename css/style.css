@@ -289,6 +289,10 @@ a:hover {
 }
 
 .hero-media .media-video {
+  z-index: 0;
+}
+
+.hero-media.is-ready .media-video {
   z-index: 1;
 }
 
@@ -433,15 +437,26 @@ a:hover {
   object-fit: cover;
 }
 
+.media-player .media-poster {
+  z-index: 1;
+}
+
 .media-player .media-video {
-  /* Avoid visibility:hidden: iOS WebKit may not transition a hidden
-     media element to "playing", which would leave the poster stuck. */
+  /* Keep the video opacity:1 and in the layout. iOS WebKit treats
+     opacity:0 / visibility:hidden media as not visible and will not
+     autoplay it. The poster sits on top until the player is ready. */
+  opacity: 1;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.media-player.is-ready .media-poster {
   opacity: 0;
   pointer-events: none;
 }
 
-.media-player .media-video.is-ready {
-  opacity: 1;
+.media-player.is-ready .media-video {
+  z-index: 1;
   pointer-events: auto;
 }
 
@@ -828,8 +843,9 @@ a:hover {
   }
 
   /* Keep the Play control available so a tap can start playback; JS skips autoplay. */
-  .media-player .media-video:not(.is-ready) {
-    opacity: 0;
+  .media-player:not(.is-ready) .media-poster {
+    opacity: 1;
+    z-index: 1;
   }
 
   .media-player .media-poster {

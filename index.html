@@ -416,6 +416,12 @@
         var btn = wrap.querySelector(".media-toggle");
         if (!video) return;
 
+        // iOS muted autoplay requires the muted/playsinline properties, not
+        // only the HTML attributes, and they must be set before play().
+        video.muted = true;
+        video.defaultMuted = true;
+        video.playsInline = true;
+
         function setBtn() {
           if (!btn) return;
           var playing = !video.paused;
@@ -426,19 +432,42 @@
 
         function markReady() {
           video.classList.add("is-ready");
+          wrap.classList.add("is-ready");
           setBtn();
         }
 
-        // play() must be called synchronously inside the user-gesture stack.
-        // Do not await, setTimeout, or otherwise defer it.
+        function showPoster() {
+          video.classList.remove("is-ready");
+          wrap.classList.remove("is-ready");
+          setBtn();
+        }
+
+        // play() must stay synchronous in a user-gesture stack. Autoplay
+        // (muted, playsinline) does not need a gesture; do not defer it.
         function tryPlay() {
+          if (reduce.matches) return;
+          video.muted = true;
+          video.defaultMuted = true;
+          video.playsInline = true;
           video.setAttribute("data-should-play", "");
           var playPromise = video.play();
           if (playPromise && playPromise.then) {
             playPromise.then(markReady).catch(function () {
-              setBtn();
+              // Low Power Mode, data saver, or another autoplay block.
+              showPoster();
             });
           }
+        }
+
+        function tryPause() {
+          video.removeAttribute("data-should-play");
+          video.pause();
+        }
+
+        function toggle(event) {
+          if (event) event.stopPropagation();
+          if (video.paused) tryPlay();
+          else tryPause();
         }
 
         function apply() {
@@ -447,44 +476,56 @@
             video.removeAttribute("autoplay");
             video.removeAttribute("data-should-play");
             video.classList.remove("is-ready");
+            wrap.classList.remove("is-ready");
             if (btn) btn.hidden = false;
             setBtn();
             return;
           }
           if (btn) btn.hidden = false;
-          if (video.hasAttribute("data-should-play")) {
-            tryPlay();
-          }
-          setBtn();
+          video.setAttribute("autoplay", "");
+          video.setAttribute("data-should-play", "");
+          tryPlay();
         }
 
-        video.addEventListener("playing", function () {
-          video.classList.add("is-ready");
-        });
+        // Button label follows the element's real state, not a guess made
+        // immediately after calling play() (when paused may still be true).
+        video.addEventListener("play", setBtn);
+        video.addEventListener("playing", markReady);
+        video.addEventListener("pause", setBtn);
+        video.addEventListener("error", showPoster);
+        // iOS may reject play() if metadata is not ready yet; retry once it is.
+        function retryIfNeeded() {
+          if (reduce.matches) return;
+          if (video.hasAttribute("data-should-play") && video.paused) tryPlay();
+        }
+        video.addEventListener("loadedmetadata", retryIfNeeded);
+        video.addEventListener("canplay", retryIfNeeded);
 
-        video.setAttribute("data-should-play", "");
         if (btn) {
-          btn.addEventListener("click", function (event) {
-            event.stopPropagation();
-            if (video.paused) {
-              tryPlay();
-            } else {
-              video.removeAttribute("data-should-play");
-              video.pause();
-              setBtn();
-            }
-          });
-          video.addEventListener("play", setBtn);
-          video.addEventListener("pause", setBtn);
+          btn.hidden = false;
+          btn.addEventListener("click", toggle);
         }
-        // Tapping the still poster (not only the Play control) starts playback
-        // inside the same user gesture, which iOS WebKit requires.
         wrap.addEventListener("click", function (event) {
           if (btn && (event.target === btn || btn.contains(event.target))) return;
-          if (video.paused) tryPlay();
+          toggle();
         });
+
+        // Off-screen clips often will not start on iOS until they enter view.
+        if ("IntersectionObserver" in window) {
+          var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (!entry.isIntersecting) return;
+              if (reduce.matches) return;
+              if (video.hasAttribute("data-should-play") && video.paused) tryPlay();
+            });
+          }, { threshold: 0.25 });
+          observer.observe(wrap);
+        }
+
         if (reduce.addEventListener) reduce.addEventListener("change", apply);
         else if (reduce.addListener) reduce.addListener(apply);
+
+        setBtn();
         apply();
       });
 
