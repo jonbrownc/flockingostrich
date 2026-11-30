@@ -826,3 +826,16 @@ a:hover {
   display: table;
   clear: both;
 }
+
+
+/* Happy dance feature
+   ------------------------------------------------------------------ */
+.dance-feature {
+  margin: 0;
+}
+
+.dance-feature figcaption {
+  margin-top: 0.85rem;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
