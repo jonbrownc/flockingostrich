@@ -434,13 +434,15 @@ a:hover {
 }
 
 .media-player .media-video {
+  /* Avoid visibility:hidden: iOS WebKit may not transition a hidden
+     media element to "playing", which would leave the poster stuck. */
   opacity: 0;
-  visibility: hidden;
+  pointer-events: none;
 }
 
 .media-player .media-video.is-ready {
   opacity: 1;
-  visibility: visible;
+  pointer-events: auto;
 }
 
 /* Layout / sections
@@ -825,9 +827,9 @@ a:hover {
     scroll-behavior: auto;
   }
 
-  .media-player .media-video,
-  .media-toggle {
-    display: none;
+  /* Keep the Play control available so a tap can start playback; JS skips autoplay. */
+  .media-player .media-video:not(.is-ready) {
+    opacity: 0;
   }
 
   .media-player .media-poster {

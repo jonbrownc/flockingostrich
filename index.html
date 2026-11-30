@@ -66,10 +66,10 @@
           <img src="images/video/hero-pasture.jpg" srcset="images/video/hero-pasture-800.jpg 800w, images/video/hero-pasture-1280.jpg 1280w" sizes="100vw" width="1280" height="720" alt="Juvenile ostriches walking through a grassy pasture toward the camera." fetchpriority="high" decoding="async">
         </picture>
         <video class="media-video" id="hero-video" autoplay muted loop playsinline poster="images/video/hero-pasture.jpg" preload="metadata" aria-label="Juvenile ostriches walking through a grassy pasture toward the camera.">
-          <source src="images/video/hero-pasture.webm" type="video/webm">
           <source src="images/video/hero-pasture.mp4" type="video/mp4">
+          <source src="images/video/hero-pasture.webm" type="video/webm">
         </video>
-        <button type="button" class="media-toggle" aria-controls="hero-video" aria-label="Pause video" aria-pressed="true">Pause</button>
+        <button type="button" class="media-toggle" aria-controls="hero-video" aria-label="Play video" aria-pressed="false">Play</button>
       </div>
       <div class="hero-copy">
         <p class="eyebrow">An ostrich farm</p>
@@ -126,10 +126,10 @@
                   <img src="images/video/nursery-feeding.jpg" srcset="images/video/nursery-feeding-800.jpg 800w, images/video/nursery-feeding-1280.jpg 1280w" sizes="(min-width: 800px) 45vw, 100vw" width="1280" height="720" alt="Young ostrich chicks eating from a feed pan in the nursery shed, under hanging heat lamps." loading="lazy" decoding="async">
                 </picture>
                 <video class="media-video" id="nursery-video" autoplay muted loop playsinline poster="images/video/nursery-feeding.jpg" preload="metadata" aria-label="Young ostrich chicks eating from a feed pan in the nursery shed, under hanging heat lamps.">
-                  <source src="images/video/nursery-feeding.webm" type="video/webm">
                   <source src="images/video/nursery-feeding.mp4" type="video/mp4">
+                  <source src="images/video/nursery-feeding.webm" type="video/webm">
                 </video>
-                <button type="button" class="media-toggle" aria-controls="nursery-video" aria-label="Pause video" aria-pressed="true">Pause</button>
+                <button type="button" class="media-toggle" aria-controls="nursery-video" aria-label="Play video" aria-pressed="false">Play</button>
               </div>
             </div>
             <figure class="shot">
@@ -237,10 +237,10 @@
                 <img src="images/video/happy-dance.jpg" srcset="images/video/happy-dance-800.jpg 800w, images/video/happy-dance-1280.jpg 1280w" sizes="(min-width: 1100px) 28vw, 100vw" width="1280" height="720" alt="Juvenile ostriches in a grassy yard, one mid-spin with its wings spread while others move around it." loading="lazy" decoding="async">
               </picture>
               <video class="media-video" id="dance-video" autoplay muted loop playsinline poster="images/video/happy-dance.jpg" preload="metadata" aria-label="Juvenile ostriches in a grassy yard, one mid-spin with its wings spread while others move around it.">
-                <source src="images/video/happy-dance.webm" type="video/webm">
                 <source src="images/video/happy-dance.mp4" type="video/mp4">
+                <source src="images/video/happy-dance.webm" type="video/webm">
               </video>
-              <button type="button" class="media-toggle" aria-controls="dance-video" aria-label="Pause video" aria-pressed="true">Pause</button>
+              <button type="button" class="media-toggle" aria-controls="dance-video" aria-label="Play video" aria-pressed="false">Play</button>
             </div>
             <figcaption>When the flock is excited, they spread their wings and spin. We call it the happy dance.</figcaption>
           </figure>
@@ -252,10 +252,10 @@
                 <img src="images/video/enjoying-the-sun.jpg" srcset="images/video/enjoying-the-sun-800.jpg 800w, images/video/enjoying-the-sun-1280.jpg 1280w" sizes="(min-width: 1100px) 28vw, 100vw" width="1280" height="720" alt="Juvenile ostriches in sunlit grass, fluffing their feathers, with one spinning and others walking toward the camera." loading="lazy" decoding="async">
               </picture>
               <video class="media-video" id="sun-video" autoplay muted loop playsinline poster="images/video/enjoying-the-sun.jpg" preload="metadata" aria-label="Juvenile ostriches in sunlit grass, fluffing their feathers, with one spinning and others walking toward the camera.">
-                <source src="images/video/enjoying-the-sun.webm" type="video/webm">
                 <source src="images/video/enjoying-the-sun.mp4" type="video/mp4">
+                <source src="images/video/enjoying-the-sun.webm" type="video/webm">
               </video>
-              <button type="button" class="media-toggle" aria-controls="sun-video" aria-label="Pause video" aria-pressed="true">Pause</button>
+              <button type="button" class="media-toggle" aria-controls="sun-video" aria-label="Play video" aria-pressed="false">Play</button>
             </div>
             <figcaption>Soaking up a sunny afternoon in the field.</figcaption>
           </figure>
@@ -267,10 +267,10 @@
                 <img src="images/video/feeding-time.jpg" srcset="images/video/feeding-time-800.jpg 800w, images/video/feeding-time-1280.jpg 1280w" sizes="(min-width: 1100px) 28vw, 100vw" width="1280" height="720" alt="Young ostrich chicks pecking at a round feed bowl on a blue base." loading="lazy" decoding="async">
               </picture>
               <video class="media-video" id="feeding-video" autoplay muted loop playsinline poster="images/video/feeding-time.jpg" preload="metadata" aria-label="Young ostrich chicks pecking at a round feed bowl on a blue base.">
-                <source src="images/video/feeding-time.webm" type="video/webm">
                 <source src="images/video/feeding-time.mp4" type="video/mp4">
+                <source src="images/video/feeding-time.webm" type="video/webm">
               </video>
-              <button type="button" class="media-toggle" aria-controls="feeding-video" aria-label="Pause video" aria-pressed="true">Pause</button>
+              <button type="button" class="media-toggle" aria-controls="feeding-video" aria-label="Play video" aria-pressed="false">Play</button>
             </div>
             <figcaption>Mealtime: the chicks crowd around the feed bowl.</figcaption>
           </figure>
@@ -424,40 +424,65 @@
           btn.textContent = playing ? "Pause" : "Play";
         }
 
+        function markReady() {
+          video.classList.add("is-ready");
+          setBtn();
+        }
+
+        // play() must be called synchronously inside the user-gesture stack.
+        // Do not await, setTimeout, or otherwise defer it.
+        function tryPlay() {
+          video.setAttribute("data-should-play", "");
+          var playPromise = video.play();
+          if (playPromise && playPromise.then) {
+            playPromise.then(markReady).catch(function () {
+              setBtn();
+            });
+          }
+        }
+
         function apply() {
           if (reduce.matches) {
             video.pause();
             video.removeAttribute("autoplay");
+            video.removeAttribute("data-should-play");
             video.classList.remove("is-ready");
-            if (btn) btn.hidden = true;
+            if (btn) btn.hidden = false;
+            setBtn();
             return;
           }
           if (btn) btn.hidden = false;
           if (video.hasAttribute("data-should-play")) {
-            video.play().catch(function () {});
+            tryPlay();
           }
           setBtn();
         }
 
         video.addEventListener("playing", function () {
-          if (!reduce.matches) video.classList.add("is-ready");
+          video.classList.add("is-ready");
         });
 
         video.setAttribute("data-should-play", "");
         if (btn) {
-          btn.addEventListener("click", function () {
+          btn.addEventListener("click", function (event) {
+            event.stopPropagation();
             if (video.paused) {
-              video.setAttribute("data-should-play", "");
-              video.play().catch(function () {});
+              tryPlay();
             } else {
               video.removeAttribute("data-should-play");
               video.pause();
+              setBtn();
             }
-            setBtn();
           });
           video.addEventListener("play", setBtn);
           video.addEventListener("pause", setBtn);
         }
+        // Tapping the still poster (not only the Play control) starts playback
+        // inside the same user gesture, which iOS WebKit requires.
+        wrap.addEventListener("click", function (event) {
+          if (btn && (event.target === btn || btn.contains(event.target))) return;
+          if (video.paused) tryPlay();
+        });
         if (reduce.addEventListener) reduce.addEventListener("change", apply);
         else if (reduce.addListener) reduce.addListener(apply);
         apply();
