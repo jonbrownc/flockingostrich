@@ -21,4 +21,4 @@ You can also open `index.html` directly in a browser. A local server is more rel
 - A short inline script for the video play/pause control, reduced-motion, and closing the mobile menu
 - No frameworks, no analytics, no backend, no contact form
 
-Yellow dashed markers in the page are placeholders that still need Jon’s copy or an email address.
+Yellow dashed markers in the page are placeholders that still need copy.

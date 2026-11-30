@@ -166,6 +166,12 @@ a:hover {
   color: var(--clay-dark);
 }
 
+.brand-mascot {
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--paper);
+}
+
 .brand-name {
   font-size: 1.05rem;
   letter-spacing: 0.01em;
@@ -812,4 +818,11 @@ a:hover {
   .media-player .media-poster {
     display: block;
   }
+}
+
+
+.prose::after {
+  content: "";
+  display: table;
+  clear: both;
 }
