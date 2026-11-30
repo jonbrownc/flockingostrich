@@ -61,10 +61,6 @@
   <main id="main">
     <section class="hero" id="home" aria-label="Introduction">
       <div class="hero-media media-player" data-media>
-        <picture class="media-poster">
-          <source type="image/webp" srcset="images/video/hero-pasture-800.webp 800w, images/video/hero-pasture-1280.webp 1280w" sizes="100vw">
-          <img src="images/video/hero-pasture.jpg" srcset="images/video/hero-pasture-800.jpg 800w, images/video/hero-pasture-1280.jpg 1280w" sizes="100vw" width="1280" height="720" alt="Juvenile ostriches walking through a grassy pasture toward the camera." fetchpriority="high" decoding="async">
-        </picture>
         <video class="media-video" id="hero-video" autoplay muted loop playsinline poster="images/video/hero-pasture.jpg" preload="metadata" aria-label="Juvenile ostriches walking through a grassy pasture toward the camera.">
           <source src="images/video/hero-pasture.mp4" type="video/mp4">
           <source src="images/video/hero-pasture.webm" type="video/webm">
@@ -121,10 +117,6 @@
                 </div>
               </div>
               <div class="clip media-player" data-media>
-                <picture class="media-poster">
-                  <source type="image/webp" srcset="images/video/nursery-feeding-800.webp 800w, images/video/nursery-feeding-1280.webp 1280w" sizes="(min-width: 800px) 45vw, 100vw">
-                  <img src="images/video/nursery-feeding.jpg" srcset="images/video/nursery-feeding-800.jpg 800w, images/video/nursery-feeding-1280.jpg 1280w" sizes="(min-width: 800px) 45vw, 100vw" width="1280" height="720" alt="Young ostrich chicks eating from a feed pan in the nursery shed, under hanging heat lamps." loading="lazy" decoding="async">
-                </picture>
                 <video class="media-video" id="nursery-video" autoplay muted loop playsinline poster="images/video/nursery-feeding.jpg" preload="metadata" aria-label="Young ostrich chicks eating from a feed pan in the nursery shed, under hanging heat lamps.">
                   <source src="images/video/nursery-feeding.mp4" type="video/mp4">
                   <source src="images/video/nursery-feeding.webm" type="video/webm">
@@ -232,10 +224,6 @@
           <figure class="dance-feature">
             <h3>The happy dance</h3>
             <div class="clip media-player" data-media>
-              <picture class="media-poster">
-                <source type="image/webp" srcset="images/video/happy-dance-800.webp 800w, images/video/happy-dance-1280.webp 1280w" sizes="(min-width: 1100px) 28vw, 100vw">
-                <img src="images/video/happy-dance.jpg" srcset="images/video/happy-dance-800.jpg 800w, images/video/happy-dance-1280.jpg 1280w" sizes="(min-width: 1100px) 28vw, 100vw" width="1280" height="720" alt="Juvenile ostriches in a grassy yard, one mid-spin with its wings spread while others move around it." loading="lazy" decoding="async">
-              </picture>
               <video class="media-video" id="dance-video" autoplay muted loop playsinline poster="images/video/happy-dance.jpg" preload="metadata" aria-label="Juvenile ostriches in a grassy yard, one mid-spin with its wings spread while others move around it.">
                 <source src="images/video/happy-dance.mp4" type="video/mp4">
                 <source src="images/video/happy-dance.webm" type="video/webm">
@@ -247,10 +235,6 @@
           <figure class="dance-feature">
             <h3>Enjoying the sun</h3>
             <div class="clip media-player" data-media>
-              <picture class="media-poster">
-                <source type="image/webp" srcset="images/video/enjoying-the-sun-800.webp 800w, images/video/enjoying-the-sun-1280.webp 1280w" sizes="(min-width: 1100px) 28vw, 100vw">
-                <img src="images/video/enjoying-the-sun.jpg" srcset="images/video/enjoying-the-sun-800.jpg 800w, images/video/enjoying-the-sun-1280.jpg 1280w" sizes="(min-width: 1100px) 28vw, 100vw" width="1280" height="720" alt="Juvenile ostriches in sunlit grass, fluffing their feathers, with one spinning and others walking toward the camera." loading="lazy" decoding="async">
-              </picture>
               <video class="media-video" id="sun-video" autoplay muted loop playsinline poster="images/video/enjoying-the-sun.jpg" preload="metadata" aria-label="Juvenile ostriches in sunlit grass, fluffing their feathers, with one spinning and others walking toward the camera.">
                 <source src="images/video/enjoying-the-sun.mp4" type="video/mp4">
                 <source src="images/video/enjoying-the-sun.webm" type="video/webm">
@@ -262,10 +246,6 @@
           <figure class="dance-feature">
             <h3>Feeding time</h3>
             <div class="clip media-player" data-media>
-              <picture class="media-poster">
-                <source type="image/webp" srcset="images/video/feeding-time-800.webp 800w, images/video/feeding-time-1280.webp 1280w" sizes="(min-width: 1100px) 28vw, 100vw">
-                <img src="images/video/feeding-time.jpg" srcset="images/video/feeding-time-800.jpg 800w, images/video/feeding-time-1280.jpg 1280w" sizes="(min-width: 1100px) 28vw, 100vw" width="1280" height="720" alt="Young ostrich chicks pecking at a round feed bowl on a blue base." loading="lazy" decoding="async">
-              </picture>
               <video class="media-video" id="feeding-video" autoplay muted loop playsinline poster="images/video/feeding-time.jpg" preload="metadata" aria-label="Young ostrich chicks pecking at a round feed bowl on a blue base.">
                 <source src="images/video/feeding-time.mp4" type="video/mp4">
                 <source src="images/video/feeding-time.webm" type="video/webm">
@@ -416,11 +396,16 @@
         var btn = wrap.querySelector(".media-toggle");
         if (!video) return;
 
-        // iOS muted autoplay requires the muted/playsinline properties, not
-        // only the HTML attributes, and they must be set before play().
+        // iOS muted autoplay needs the properties set before play(), not
+        // only the HTML attributes.
         video.muted = true;
         video.defaultMuted = true;
-        video.playsInline = true;
+        video.setAttribute("muted", "");
+        video.setAttribute("playsinline", "");
+        video.setAttribute("webkit-playsinline", "");
+        try {
+          video.playsInline = true;
+        } catch (err) {}
 
         function setBtn() {
           if (!btn) return;
@@ -430,31 +415,20 @@
           btn.textContent = playing ? "Pause" : "Play";
         }
 
-        function markReady() {
-          video.classList.add("is-ready");
-          wrap.classList.add("is-ready");
-          setBtn();
-        }
-
-        function showPoster() {
-          video.classList.remove("is-ready");
-          wrap.classList.remove("is-ready");
-          setBtn();
-        }
-
-        // play() must stay synchronous in a user-gesture stack. Autoplay
-        // (muted, playsinline) does not need a gesture; do not defer it.
+        // play() must be called synchronously inside a user gesture.
         function tryPlay() {
           if (reduce.matches) return;
           video.muted = true;
           video.defaultMuted = true;
-          video.playsInline = true;
+          try {
+            video.playsInline = true;
+          } catch (err) {}
           video.setAttribute("data-should-play", "");
           var playPromise = video.play();
           if (playPromise && playPromise.then) {
-            playPromise.then(markReady).catch(function () {
+            playPromise.then(setBtn).catch(function () {
               // Low Power Mode, data saver, or another autoplay block.
-              showPoster();
+              setBtn();
             });
           }
         }
@@ -464,8 +438,15 @@
           video.pause();
         }
 
+        var lastToggleAt = 0;
         function toggle(event) {
-          if (event) event.stopPropagation();
+          if (event) {
+            if (event.stopPropagation) event.stopPropagation();
+          }
+          var now = Date.now();
+          // A single iOS tap can deliver click plus a delayed/ghost click.
+          if (now - lastToggleAt < 400) return;
+          lastToggleAt = now;
           if (video.paused) tryPlay();
           else tryPause();
         }
@@ -475,8 +456,6 @@
             video.pause();
             video.removeAttribute("autoplay");
             video.removeAttribute("data-should-play");
-            video.classList.remove("is-ready");
-            wrap.classList.remove("is-ready");
             if (btn) btn.hidden = false;
             setBtn();
             return;
@@ -487,39 +466,34 @@
           tryPlay();
         }
 
-        // Button label follows the element's real state, not a guess made
-        // immediately after calling play() (when paused may still be true).
+        // Label follows the element's real state, never a guess after play().
         video.addEventListener("play", setBtn);
-        video.addEventListener("playing", markReady);
+        video.addEventListener("playing", setBtn);
         video.addEventListener("pause", setBtn);
-        video.addEventListener("error", showPoster);
-        // iOS may reject play() if metadata is not ready yet; retry once it is.
-        function retryIfNeeded() {
-          if (reduce.matches) return;
-          if (video.hasAttribute("data-should-play") && video.paused) tryPlay();
-        }
-        video.addEventListener("loadedmetadata", retryIfNeeded);
-        video.addEventListener("canplay", retryIfNeeded);
+        video.addEventListener("error", setBtn);
 
-        if (btn) {
-          btn.hidden = false;
-          btn.addEventListener("click", toggle);
-        }
+        // One listener for the button and the video area. A second handler
+        // on the button would play then immediately pause on iOS.
         wrap.addEventListener("click", function (event) {
-          if (btn && (event.target === btn || btn.contains(event.target))) return;
-          toggle();
+          var target = event.target;
+          if (target && target.closest) {
+            var link = target.closest("a");
+            if (link && wrap.contains(link)) return;
+          }
+          toggle(event);
         });
 
-        // Off-screen clips often will not start on iOS until they enter view.
+        // Best-effort muted autoplay when a clip scrolls into view.
         if ("IntersectionObserver" in window) {
           var observer = new IntersectionObserver(function (entries) {
-            entries.forEach(function (entry) {
-              if (!entry.isIntersecting) return;
-              if (reduce.matches) return;
+            var i;
+            for (i = 0; i < entries.length; i++) {
+              if (!entries[i].isIntersecting) continue;
+              if (reduce.matches) continue;
               if (video.hasAttribute("data-should-play") && video.paused) tryPlay();
-            });
+            }
           }, { threshold: 0.25 });
-          observer.observe(wrap);
+          observer.observe(video);
         }
 
         if (reduce.addEventListener) reduce.addEventListener("change", apply);

@@ -272,7 +272,6 @@ a:hover {
   background: #1c1612 url("../images/video/hero-pasture.jpg") center 45% / cover no-repeat;
 }
 
-.hero-media .media-poster,
 .hero-media .media-video {
   position: absolute;
   inset: 0;
@@ -289,10 +288,6 @@ a:hover {
 }
 
 .hero-media .media-video {
-  z-index: 0;
-}
-
-.hero-media.is-ready .media-video {
   z-index: 1;
 }
 
@@ -381,7 +376,6 @@ a:hover {
   position: relative;
 }
 
-.media-player .media-poster,
 .media-player .media-video {
   width: 100%;
 }
@@ -422,7 +416,6 @@ a:hover {
   aspect-ratio: 16 / 9;
 }
 
-.clip .media-poster,
 .clip .media-video {
   position: absolute;
   inset: 0;
@@ -437,27 +430,10 @@ a:hover {
   object-fit: cover;
 }
 
-.media-player .media-poster {
-  z-index: 1;
-}
-
 .media-player .media-video {
-  /* Keep the video opacity:1 and in the layout. iOS WebKit treats
-     opacity:0 / visibility:hidden media as not visible and will not
-     autoplay it. The poster sits on top until the player is ready. */
-  opacity: 1;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.media-player.is-ready .media-poster {
-  opacity: 0;
-  pointer-events: none;
-}
-
-.media-player.is-ready .media-video {
-  z-index: 1;
-  pointer-events: auto;
+  /* Always visible. The native poster attribute covers the first frame
+     until playback starts; do not gate this with opacity or overlays. */
+  display: block;
 }
 
 /* Layout / sections
@@ -842,15 +818,7 @@ a:hover {
     scroll-behavior: auto;
   }
 
-  /* Keep the Play control available so a tap can start playback; JS skips autoplay. */
-  .media-player:not(.is-ready) .media-poster {
-    opacity: 1;
-    z-index: 1;
-  }
-
-  .media-player .media-poster {
-    display: block;
-  }
+  /* Autoplay is skipped in JS; the Play control stays available. */
 }
 
 
