@@ -416,8 +416,9 @@
         }
 
         // play() must be called synchronously inside a user gesture.
+        // Do not skip here on reduced-motion: that would make a user tap
+        // on Play do nothing. Autoplay is skipped in apply() / the observer.
         function tryPlay() {
-          if (reduce.matches) return;
           video.muted = true;
           video.defaultMuted = true;
           try {
