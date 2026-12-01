@@ -63,7 +63,7 @@
   <main id="main">
     <section class="hero" id="home" aria-label="Introduction">
       <div class="hero-media media-player" data-media>
-        <video class="media-video" id="hero-video" autoplay muted loop playsinline poster="images/video/hero-pasture.jpg" preload="metadata" aria-label="Juvenile ostriches walking through a grassy pasture toward the camera.">
+        <video class="media-video" id="hero-video" autoplay muted loop playsinline poster="images/video/hero-pasture.jpg" preload="metadata" width="1280" height="720" aria-label="Juvenile ostriches walking through a grassy pasture toward the camera.">
           <source src="images/video/hero-pasture.mp4" type="video/mp4">
           <source src="images/video/hero-pasture.webm" type="video/webm">
         </video>
@@ -119,7 +119,7 @@
                 </div>
               </div>
               <div class="clip media-player" data-media>
-                <video class="media-video" id="nursery-video" autoplay muted loop playsinline poster="images/video/nursery-feeding.jpg" preload="metadata" aria-label="Young ostrich chicks eating from a feed pan in the nursery shed, under hanging heat lamps.">
+                <video class="media-video" id="nursery-video" autoplay muted loop playsinline poster="images/video/nursery-feeding.jpg" preload="metadata" width="1280" height="720" aria-label="Young ostrich chicks eating from a feed pan in the nursery shed, under hanging heat lamps.">
                   <source src="images/video/nursery-feeding.mp4" type="video/mp4">
                   <source src="images/video/nursery-feeding.webm" type="video/webm">
                 </video>
@@ -226,7 +226,7 @@
           <figure class="dance-feature">
             <h3>The happy dance</h3>
             <div class="clip media-player" data-media>
-              <video class="media-video" id="dance-video" autoplay muted loop playsinline poster="images/video/happy-dance.jpg" preload="metadata" aria-label="Juvenile ostriches in a grassy yard, one mid-spin with its wings spread while others move around it.">
+              <video class="media-video" id="dance-video" autoplay muted loop playsinline poster="images/video/happy-dance.jpg" preload="metadata" width="1280" height="720" aria-label="Juvenile ostriches in a grassy yard, one mid-spin with its wings spread while others move around it.">
                 <source src="images/video/happy-dance.mp4" type="video/mp4">
                 <source src="images/video/happy-dance.webm" type="video/webm">
               </video>
@@ -237,7 +237,7 @@
           <figure class="dance-feature">
             <h3>Enjoying the sun</h3>
             <div class="clip media-player" data-media>
-              <video class="media-video" id="sun-video" autoplay muted loop playsinline poster="images/video/enjoying-the-sun.jpg" preload="metadata" aria-label="Juvenile ostriches in sunlit grass, fluffing their feathers, with one spinning and others walking toward the camera.">
+              <video class="media-video" id="sun-video" autoplay muted loop playsinline poster="images/video/enjoying-the-sun.jpg" preload="metadata" width="1280" height="720" aria-label="Juvenile ostriches in sunlit grass, fluffing their feathers, with one spinning and others walking toward the camera.">
                 <source src="images/video/enjoying-the-sun.mp4" type="video/mp4">
                 <source src="images/video/enjoying-the-sun.webm" type="video/webm">
               </video>
@@ -248,7 +248,7 @@
           <figure class="dance-feature">
             <h3>Feeding time</h3>
             <div class="clip media-player" data-media>
-              <video class="media-video" id="feeding-video" autoplay muted loop playsinline poster="images/video/feeding-time.jpg" preload="metadata" aria-label="Young ostrich chicks pecking at a round feed bowl on a blue base.">
+              <video class="media-video" id="feeding-video" autoplay muted loop playsinline poster="images/video/feeding-time.jpg" preload="metadata" width="1280" height="720" aria-label="Young ostrich chicks pecking at a round feed bowl on a blue base.">
                 <source src="images/video/feeding-time.mp4" type="video/mp4">
                 <source src="images/video/feeding-time.webm" type="video/webm">
               </video>
@@ -531,6 +531,21 @@
           if (details) details.removeAttribute("open");
         });
       });
+
+      // iOS Chrome can keep a stale document height after videos or posters
+      // first lay out at their intrinsic 1280×720 size, then shrink into
+      // their CSS boxes. That leaves blank page background below the footer
+      // on the first load. Forcing a reflow after load corrects it.
+      function refreshDocumentHeight() {
+        var htmlEl = document.documentElement;
+        var y = window.scrollY;
+        htmlEl.style.overflowY = "hidden";
+        void htmlEl.offsetHeight;
+        htmlEl.style.overflowY = "";
+        if (window.scrollY !== y) window.scrollTo(0, y);
+      }
+      window.addEventListener("load", refreshDocumentHeight);
+      window.addEventListener("pageshow", refreshDocumentHeight);
     })();
   </script>
 </body>
