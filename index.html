@@ -532,20 +532,6 @@
         });
       });
 
-      // iOS Chrome can keep a stale document height after videos or posters
-      // first lay out at their intrinsic 1280×720 size, then shrink into
-      // their CSS boxes. That leaves blank page background below the footer
-      // on the first load. Forcing a reflow after load corrects it.
-      function refreshDocumentHeight() {
-        var htmlEl = document.documentElement;
-        var y = window.scrollY;
-        htmlEl.style.overflowY = "hidden";
-        void htmlEl.offsetHeight;
-        htmlEl.style.overflowY = "";
-        if (window.scrollY !== y) window.scrollTo(0, y);
-      }
-      window.addEventListener("load", refreshDocumentHeight);
-      window.addEventListener("pageshow", refreshDocumentHeight);
     })();
   </script>
 </body>

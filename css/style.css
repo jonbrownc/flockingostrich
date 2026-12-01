@@ -35,6 +35,9 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header-h) + 0.75rem);
   overflow-x: clip;
+  /* Canvas / overscroll color. Chrome iOS can scroll past the footer;
+     if html is transparent, body's cream paints that extra space. */
+  background: #1c1612;
 }
 
 body {
@@ -45,6 +48,20 @@ body {
   font-size: 1.0625rem;
   line-height: 1.65;
   -webkit-text-size-adjust: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Keep any leftover min-height above the footer, not below it. */
+main {
+  flex: 1 0 auto;
+}
+
+.site-header,
+.site-footer {
+  flex-shrink: 0;
 }
 
 img {
@@ -273,7 +290,7 @@ a:hover {
   color: var(--paper);
   background: #1c1612;
   min-height: min(86vh, 46rem);
-  min-height: min(86dvh, 46rem);
+  min-height: min(86svh, 46rem);
   display: flex;
   align-items: flex-end;
 }
